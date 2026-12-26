@@ -1,0 +1,42 @@
+{%- comment -%}
+  构建时反向链接：扫描所有其他文章中指向本文的 [[标题]]、[[slug]] 或站内 URL。
+  出链（本文引用）在客户端配合 [[...]] 解析后填入。
+{%- endcomment -%}
+{%- assign target_title = "[[" | append: page.title | append: "]]" -%}
+{%- assign target_title_pipe = "[[" | append: page.title | append: "|" -%}
+{%- assign target_slug = "[[" | append: page.slug | append: "]]" -%}
+{%- assign target_slug_pipe = "[[" | append: page.slug | append: "|" -%}
+{%- assign target_url = page.url -%}
+{%- assign backlink_items = "" | split: "" -%}
+
+{%- for other in site.posts -%}
+  {%- if other.url != page.url -%}
+    {%- if other.content contains target_title or other.content contains target_title_pipe or other.content contains target_slug or other.content contains target_slug_pipe or other.content contains target_url -%}
+      {%- assign backlink_items = backlink_items | push: other -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+
+<section class="backlinks" id="backlinks-section"{% if backlink_items.size == 0 %} hidden{% endif %} aria-label="双链与引用">
+  <div class="backlinks-block" id="backlinks-block"{% if backlink_items.size == 0 %} hidden{% endif %}>
+    <h2 class="backlinks-title">反向链接<span class="backlinks-count">{{ backlink_items.size }}</span></h2>
+    <ol class="backlinks-list">
+      {%- for other in backlink_items %}
+      <li>
+        <a class="backlinks-item" href="{{ other.url | relative_url }}">
+          <span class="backlinks-item-title">{{ other.title }}</span>
+          <span class="backlinks-item-meta">
+            {% include cat-label.html cat=other.categories.first %}
+            <time datetime="{{ other.date | date_to_xmlschema }}">{{ other.date | date: "%Y · %m · %d" }}</time>
+          </span>
+        </a>
+      </li>
+      {%- endfor %}
+    </ol>
+  </div>
+
+  <div class="backlinks-block" id="outlinks-block" hidden>
+    <h2 class="backlinks-title">本文引用<span class="backlinks-count" id="outlinks-count">0</span></h2>
+    <ol class="backlinks-list" id="outlinks-list"></ol>
+  </div>
+</section>

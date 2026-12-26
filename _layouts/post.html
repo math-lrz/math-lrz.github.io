@@ -37,6 +37,8 @@ layout: default
     </p>
     {%- endif %}
 
+    {% include backlinks.html %}
+
     <nav class="post-nav" aria-label="相邻文章">
       {%- if page.previous %}
       <a class="post-nav-prev" href="{{ page.previous.url | relative_url }}"><span>上一篇</span>{{ page.previous.title }}</a>

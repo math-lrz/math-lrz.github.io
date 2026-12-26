@@ -1,8 +1,15 @@
 # mathlrz
 
-哲学 · 数学 · 计算机 的学习笔记。 → <https://math-lrz.github.io>
+数学 · 计算机 · 哲学 · 随笔 → <https://math-lrz.github.io>
 
-一个从零手写的 Jekyll 博客：纸本底色、墨色文字、朱红印章；三个学科各用一种矿物色（哲学 · 赭石，数学 · 黛蓝，计算机 · 松绿）。支持深浅色、KaTeX 公式、代码高亮、自动目录、定义/定理/证明块、归档搜索与标签筛选、RSS。
+一个从零手写的 Jekyll 博客：纸本底色、墨色文字、朱红印章。四个栏目各用一种矿物色（数学 · 黛蓝，计算机 · 松绿，哲学 · 赭石，随笔 · 水墨）。支持深浅色、KaTeX 公式、代码高亮、自动目录、定义/定理/证明块、**双链（`[[wikilink]]` + 悬停预览 + 自动反向链接）**、归档搜索与自定义标签筛选、RSS。
+
+## 分类
+
+- `math` — 数学（`/math/`）
+- `cs` — 计算机（`/cs/`）
+- `philosophy` — 哲学（`/philosophy/`）
+- `notes` — 随笔（`/notes/`）
 
 ## 发布一篇文章
 
@@ -12,8 +19,8 @@
 ---
 title: 康托尔对角线论证
 date: 2027-01-03 21:00:00 +0800
-category: math            # philosophy / math / cs，不写则归为“随笔”
-tags: [集合论, 无穷]
+category: math            # math / cs / philosophy / notes
+tags: []                  # 不预设标签，按需自行填写，例如 [集合论, 无穷]
 description: 一句话摘要，会显示在首页和标题下方（可选）。
 ---
 
@@ -22,7 +29,18 @@ description: 一句话摘要，会显示在首页和标题下方（可选）。
 
 提交并推送到 `main` 分支，GitHub Actions 会自动构建，一两分钟后上线。
 
-> 文件名里的英文短名会成为网址，例如上面的文章地址是 `/math/2027/cantor-diagonal/`。
+## 双链写法（Bidirectional Links）
+
+| 想要 | 写法 |
+| --- | --- |
+| 按文章标题引用 | `[[写在开始]]` |
+| 按英文短名（slug）引用 | `[[hello]]` |
+| 自定义显示文字 | `[[写在开始\|开篇随笔]]`（或 `[[写在开始::开篇随笔]]`） |
+| 引用尚未写的文章 | `[[停机问题]]`（虚线占位，不会报错） |
+
+- 正文里的 `[[...]]` 会渲染成可点击的双链，鼠标悬停会弹出预览卡片。
+- 在文章 B 里引用了文章 A（无论是 `[[...]]` 还是普通站内文章链接），文章 A 底部会自动出现「反向链接」，文章 B 底部会自动出现「本文引用」。
+- 代码块、行内代码和 LaTeX 公式中的 `[[...]]` 不会被误解析。
 
 ## 写作语法速查
 
@@ -37,30 +55,12 @@ description: 一句话摘要，会显示在首页和标题下方（可选）。
 | 着重号 | `*文字*`（中文显示为下加点，英文显示为斜体） |
 | 脚注 | `正文[^1]`，文末 `[^1]: 内容` |
 
-定理块示例：
-
-```markdown
-> 素数有无穷多个。
-{: .theorem data-title="欧几里得"}
-
-> 假设素数只有有限个……矛盾。
-{: .proof}
-```
-
 完整示例见 [`_drafts/writing-guide.md`](_drafts/writing-guide.md)（草稿目录不会发布）。
-
-## 本地预览（可选）
-
-```bash
-bundle config set --local path vendor/bundle
-bundle install
-bundle exec jekyll serve --drafts   # 打开 http://localhost:4000
-```
 
 ## 个性化
 
-- 站名、简介、首页引文、作者、邮箱：`_config.yml`
-- 分类名称与描述：`_data/categories.yml`
+- 站名、印章、简介、作者、邮箱：`_config.yml`
+- 四个分类的名称与描述：`_data/categories.yml`
 - 关于页：`about.md`
 - 颜色与排版：`assets/css/main.css` 顶部的变量
 - 评论：在 <https://giscus.app> 生成配置后填入 `_config.yml` 的 `giscus` 一节

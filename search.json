@@ -1,0 +1,20 @@
+---
+layout: null
+permalink: /search.json
+sitemap: false
+---
+[
+{%- for post in site.posts -%}
+  {%- assign cid = post.categories.first | default: "notes" -%}
+  {%- assign cat = site.data.categories | where: "id", cid | first -%}
+  {
+    "title": {{ post.title | jsonify }},
+    "slug": {{ post.slug | jsonify }},
+    "url": {{ post.url | relative_url | jsonify }},
+    "date": {{ post.date | date: "%Y · %m · %d" | jsonify }},
+    "cat": {{ cid | jsonify }},
+    "catName": {% if cat %}{{ cat.name | jsonify }}{% else %}"随笔"{% endif %},
+    "desc": {{ post.description | default: post.excerpt | strip_html | strip_newlines | truncate: 88 | jsonify }}
+  }{% unless forloop.last %},{% endunless %}
+{%- endfor -%}
+]
