@@ -2,10 +2,14 @@
 layout: default
 ---
 <div class="wrap narrow">
-  <header class="page-header">
-    <p class="eyebrow">{{ site.tagline }}</p>
-    <h1 class="page-title">{{ site.title }}</h1>
-    <p class="page-desc">{{ site.intro }}{% if site.posts.size > 0 %}<span class="count">共 {{ site.posts.size }} 篇</span>{% endif %}</p>
+  <header class="page-header home-header">
+    <h1 class="sr-only">{{ site.title }}</h1>
+    <figure class="home-quote">
+      <blockquote>{{ site.quote }}</blockquote>
+      {%- if site.quote_source %}
+      <figcaption>—— {{ site.quote_source }}</figcaption>
+      {%- endif %}
+    </figure>
   </header>
 
   {%- if site.posts.size > 0 %}

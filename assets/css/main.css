@@ -290,6 +290,44 @@ img, svg, video { max-width: 100%; height: auto; }
 }
 .hero-quote figcaption { margin-top: .2rem; font-size: .82rem; letter-spacing: .05em; }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.home-header {
+  padding: clamp(4.2rem, 11vw, 6.2rem) 0 2.6rem;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 2rem;
+}
+.home-quote {
+  margin: 0;
+  padding-left: 1.25rem;
+  border-left: 2px solid var(--line-strong);
+}
+.home-quote blockquote {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(1.3rem, 3.8vw, 1.7rem);
+  line-height: 1.6;
+  letter-spacing: .12em;
+  color: var(--text);
+}
+.home-quote figcaption {
+  margin-top: .65rem;
+  color: var(--muted);
+  font-size: .86rem;
+  letter-spacing: .08em;
+}
+
 .subjects {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
