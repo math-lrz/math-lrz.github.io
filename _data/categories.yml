@@ -22,3 +22,9 @@
   en: Notes
   desc: 日常思考、读书与片段。
   url: /notes/
+
+- id: mc
+  name: MC
+  en: Minecraft
+  desc: 方块、红石、建筑与生存。
+  url: /mc/
