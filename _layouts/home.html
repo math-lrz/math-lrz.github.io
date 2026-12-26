@@ -1,53 +1,27 @@
 ---
 layout: default
 ---
-<div class="wrap">
-  <section class="hero">
-    <h1 class="hero-title">{{ site.title }}</h1>
-    <p class="hero-tagline">{{ site.tagline }}</p>
-    <p class="hero-intro">{{ site.intro }}</p>
-    {%- if site.quote %}
-    <figure class="hero-quote">
-      <blockquote>{{ site.quote }}</blockquote>
-      <figcaption>—— {{ site.quote_source }}</figcaption>
-    </figure>
-    {%- endif %}
-  </section>
+<div class="wrap narrow">
+  <header class="page-header">
+    <p class="eyebrow">{{ site.tagline }}</p>
+    <h1 class="page-title">{{ site.title }}</h1>
+    <p class="page-desc">{{ site.intro }}{% if site.posts.size > 0 %}<span class="count">共 {{ site.posts.size }} 篇</span>{% endif %}</p>
+  </header>
 
-  <section class="subjects" aria-label="分类">
-    {%- for c in site.data.categories %}
-    {%- assign n = site.categories[c.id].size | default: 0 %}
-    <a id="subject-{{ c.id }}" class="subject" href="{{ c.url | relative_url }}" style="--c: var(--{{ c.id }})">
-      <span class="subject-en">{{ c.en }}</span>
-      <span class="subject-name">{{ c.name }}</span>
-      <span class="subject-desc">{{ c.desc }}</span>
-      <span class="subject-count">{{ n }} 篇 <span class="arrow" aria-hidden="true">→</span></span>
-    </a>
-    {%- endfor %}
-  </section>
-
-  <section class="recent">
-    <div class="section-head">
-      <h2 class="section-title">最近更新</h2>
-      <a class="more" href="{{ '/archive/' | relative_url }}">全部文章 <span class="arrow" aria-hidden="true">→</span></a>
-    </div>
-    {%- if site.posts.size > 0 %}
-    <ol class="recent-list">
-      {%- for post in site.posts limit: 8 %}
-      <li>
-        <a class="recent-item" href="{{ post.url | relative_url }}">
-          <span class="recent-meta">
-            <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y · %m · %d" }}</time>
-            {% include cat-label.html cat=post.categories.first %}
-          </span>
-          <span class="recent-title">{{ post.title }}</span>
-          <span class="recent-excerpt">{{ post.description | default: post.excerpt | strip_html | strip_newlines | truncate: 88 }}</span>
-        </a>
-      </li>
+  {%- if site.posts.size > 0 %}
+  <div id="archive-filter" class="filter">
+    <input id="archive-search" class="filter-input" type="search" placeholder="搜索标题、摘要或标签…" autocomplete="off" aria-label="搜索文章">
+    {%- if site.tags.size > 0 %}
+    <div class="tag-cloud" role="group" aria-label="按标签筛选">
+      {%- assign tags = site.tags | sort %}
+      {%- for t in tags %}
+      <button type="button" class="tag-chip" data-tag="{{ t[0] | escape }}">{{ t[0] }}<sup>{{ t[1].size }}</sup></button>
       {%- endfor %}
-    </ol>
-    {%- else %}
-    <p class="empty">这里还没有文章。第一篇正在路上。</p>
+    </div>
     {%- endif %}
-  </section>
+  </div>
+  {%- endif %}
+
+  {% include post-list.html posts=site.posts show_cat=true %}
+  <p id="archive-none" class="empty" hidden>没有找到匹配的文章。</p>
 </div>
