@@ -2,7 +2,7 @@
 #  站点基本信息（按需修改）
 # ─────────────────────────────────────────────
 title: mathlrz
-seal: L                       # 左上角印章里的字
+logo: /assets/img/icon-512.png
 tagline: 哲学 · 数学 · 计算机 · 随笔
 description: 关于哲学、数学、计算机与随笔的学习笔记。
 intro: 这里记录我学习哲学、数学、计算机时的笔记与推导，以及一些零散随笔——慢慢读，慢慢想。
@@ -49,6 +49,10 @@ feed:
   path: feed.xml
 
 defaults:
+  - scope:
+      path: ""
+    values:
+      image: /assets/img/icon-512.png
   - scope:
       path: ""
       type: posts
