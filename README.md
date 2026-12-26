@@ -1,4 +1,4 @@
-# 格物
+# mathlrz
 
 哲学 · 数学 · 计算机 的学习笔记。 → <https://math-lrz.github.io>
 
