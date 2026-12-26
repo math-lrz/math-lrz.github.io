@@ -1,34 +1,32 @@
 {
-  "templater-obsidian:create-new-note-from-template": [
+  "mathlrz-blog:open-manager": [
     {
-      "modifiers": [
-        "Alt"
-      ],
+      "modifiers": ["Alt"],
+      "key": "B"
+    }
+  ],
+  "mathlrz-blog:new-post": [
+    {
+      "modifiers": ["Alt"],
       "key": "N"
     }
   ],
-  "obsidian-git:push": [
+  "mathlrz-blog:push-current": [
     {
-      "modifiers": [
-        "Alt"
-      ],
+      "modifiers": ["Alt"],
       "key": "P"
     }
   ],
-  "obsidian-git:open-git-view": [
+  "mathlrz-blog:sync-all": [
     {
-      "modifiers": [
-        "Alt"
-      ],
-      "key": "G"
+      "modifiers": ["Alt"],
+      "key": "S"
     }
   ],
-  "obsidian-git:open-history-view": [
+  "mathlrz-blog:insert-callout": [
     {
-      "modifiers": [
-        "Alt"
-      ],
-      "key": "H"
+      "modifiers": ["Alt"],
+      "key": "T"
     }
   ]
 }
