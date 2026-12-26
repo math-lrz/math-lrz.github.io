@@ -1,17 +1,23 @@
 {%- comment -%}
-  构建时反向链接：扫描所有其他文章中指向本文的 [[标题]]、[[slug]] 或站内 URL。
+  构建时反向链接：兼容 [[标题]]、[[slug]]、[[文件名]]、[[...#小节]]、[[...|别名]] 与普通站内 URL。
   出链（本文引用）在客户端配合 [[...]] 解析后填入。
 {%- endcomment -%}
-{%- assign target_title = "[[" | append: page.title | append: "]]" -%}
-{%- assign target_title_pipe = "[[" | append: page.title | append: "|" -%}
-{%- assign target_slug = "[[" | append: page.slug | append: "]]" -%}
-{%- assign target_slug_pipe = "[[" | append: page.slug | append: "|" -%}
-{%- assign target_url = page.url -%}
+{%- assign fname = page.path | split: "/" | last | remove: ".markdown" | remove: ".md" -%}
+{%- assign t_title = "[[" | append: page.title | append: "]]" -%}
+{%- assign t_title_p = "[[" | append: page.title | append: "|" -%}
+{%- assign t_title_h = "[[" | append: page.title | append: "#" -%}
+{%- assign t_slug = "[[" | append: page.slug | append: "]]" -%}
+{%- assign t_slug_p = "[[" | append: page.slug | append: "|" -%}
+{%- assign t_slug_h = "[[" | append: page.slug | append: "#" -%}
+{%- assign t_file = "[[" | append: fname | append: "]]" -%}
+{%- assign t_file_p = "[[" | append: fname | append: "|" -%}
+{%- assign t_file_h = "[[" | append: fname | append: "#" -%}
+{%- assign t_url = page.url -%}
 {%- assign backlink_items = "" | split: "" -%}
 
 {%- for other in site.posts -%}
   {%- if other.url != page.url -%}
-    {%- if other.content contains target_title or other.content contains target_title_pipe or other.content contains target_slug or other.content contains target_slug_pipe or other.content contains target_url -%}
+    {%- if other.content contains t_title or other.content contains t_title_p or other.content contains t_title_h or other.content contains t_slug or other.content contains t_slug_p or other.content contains t_slug_h or other.content contains t_file or other.content contains t_file_p or other.content contains t_file_h or other.content contains t_url -%}
       {%- assign backlink_items = backlink_items | push: other -%}
     {%- endif -%}
   {%- endif -%}

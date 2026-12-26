@@ -1,0 +1,26 @@
+/* 让 Obsidian 内的数学 Callout 与博客站内风格一致 */
+.callout[data-callout="definition"],
+.callout[data-callout="def"] {
+  --callout-color: 47, 92, 138;
+  --callout-icon: lucide-book-open;
+}
+
+.callout[data-callout="theorem"],
+.callout[data-callout="thm"],
+.callout[data-callout="lemma"],
+.callout[data-callout="proposition"],
+.callout[data-callout="corollary"] {
+  --callout-color: 178, 58, 43;
+  --callout-icon: lucide-sparkles;
+}
+
+.callout[data-callout="proof"] {
+  --callout-color: 123, 117, 106;
+  --callout-icon: lucide-check-square;
+}
+
+.callout[data-callout="example"],
+.callout[data-callout="ex"] {
+  --callout-color: 45, 116, 87;
+  --callout-icon: lucide-code-2;
+}

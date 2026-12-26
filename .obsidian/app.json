@@ -1,0 +1,28 @@
+{
+  "newFileLocation": "folder",
+  "newFileFolderPath": "_drafts",
+  "attachmentFolderPath": "assets/img/posts",
+  "useMarkdownLinks": false,
+  "newLinkFormat": "shortest",
+  "alwaysUpdateLinks": true,
+  "strictLineBreaks": false,
+  "showFrontmatter": true,
+  "propertiesInDocument": "visible",
+  "foldHeading": true,
+  "foldIndent": true,
+  "showLineNumber": false,
+  "readableLineLength": true,
+  "livePreview": true,
+  "defaultViewMode": "source",
+  "spellcheck": false,
+  "userIgnoreFilters": [
+    "_site/",
+    "vendor/",
+    ".jekyll-cache/",
+    ".bundle/",
+    "_layouts/",
+    "_includes/",
+    "assets/css/",
+    "assets/js/"
+  ]
+}

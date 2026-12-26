@@ -7,9 +7,11 @@ sitemap: false
 {%- for post in site.posts -%}
   {%- assign cid = post.categories.first | default: "notes" -%}
   {%- assign cat = site.data.categories | where: "id", cid | first -%}
+  {%- assign fname = post.path | split: "/" | last | remove: ".markdown" | remove: ".md" -%}
   {
     "title": {{ post.title | jsonify }},
     "slug": {{ post.slug | jsonify }},
+    "file": {{ fname | jsonify }},
     "url": {{ post.url | relative_url | jsonify }},
     "date": {{ post.date | date: "%Y · %m · %d" | jsonify }},
     "cat": {{ cid | jsonify }},
