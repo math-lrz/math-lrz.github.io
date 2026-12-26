@@ -1,0 +1,13 @@
+---
+layout: default
+---
+{%- assign cat = site.data.categories | where: "id", page.category | first -%}
+{%- assign posts = site.categories[page.category] -%}
+<div class="wrap narrow">
+  <header class="page-header" style="--c: var(--{{ cat.id }})">
+    <p class="eyebrow">{{ cat.en }}</p>
+    <h1 class="page-title">{{ cat.name }}</h1>
+    <p class="page-desc">{{ cat.desc }}{% if posts %}<span class="count">共 {{ posts.size }} 篇</span>{% endif %}</p>
+  </header>
+  {% include post-list.html posts=posts %}
+</div>

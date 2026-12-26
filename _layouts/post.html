@@ -1,44 +1,66 @@
 ---
 layout: default
 ---
-{% include calculate_relative_base.html %}
-{% capture post_url %}{{ relativebase }}{{ page.url }}{% endcapture %}
-{% assign post_url = post_url | replace: "//", "/" %}
-<section class="hidden">
-  <div class="post">
-      <a  class="post-list-title" href="{{ post_url }}">{{ page.title }}</a>
-      {% include post_meta.html type="post-card-meta" %}
-        <div class="post-excerpt">
-            {{ page.content | markdownify | strip_newlines | truncatewords: 100 }}<a class="read-more" href="{{ post_url }}"> read more</a>
-        </div>
-  </div>
-</section>
-<div class="flex-container transparent">
-  {% include header.html %}
-  <article class="page" itemscope itemtype="https://schema.org/CreativeWork">
-    {% include schema-meta.html %}
-    <div class="page-image">
-      <div class="cover-image" style="background: url('{{ relativebase }}assets/img/{{ page.img }}') center no-repeat; background-size: cover;"></div>
+{%- assign cid = page.categories.first -%}
+{%- assign cat = site.data.categories | where: "id", cid | first -%}
+{%- assign chars = content | strip_html | strip_newlines | remove: " " | size -%}
+{%- assign minutes = chars | divided_by: 450 | plus: 1 -%}
+<div class="progress" aria-hidden="true"><span></span></div>
+<article class="post">
+  <header class="post-header">
+    <p class="post-meta">
+      {%- if cat %}<a class="cat-link" href="{{ cat.url | relative_url }}">{% include cat-label.html cat=cid %}</a>{% else %}{% include cat-label.html %}{% endif %}
+      <span class="sep">/</span>
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y 年 %-m 月 %-d 日" }}</time>
+      <span class="sep">/</span>
+      <span>约 {{ minutes }} 分钟</span>
+    </p>
+    <h1 class="post-title">{{ page.title }}</h1>
+    {%- if page.description %}
+    <p class="post-lede">{{ page.description }}</p>
+    {%- endif %}
+  </header>
+
+  <div class="post-body">
+    <div class="prose">
+      {{ content }}
     </div>
-    <div class="wrapper">
-      <div class="page-content">
-        <div class="header-page">
-          <h1 class="page-title">{{ page.title }}</h1>
-          {% include post_meta.html type="post-page-meta" %}
-        </div>
-        {% include sidebar.html context="post" class="side" id="sidebar" %}
-        {% if page.toc %}{% include sidebar-toc.html %}{% endif %}
-        {% include github-button.html %}
-        {{page.content | markdownify}}
-        {% include sidebar.html context="post" class="inline" id="post-end" %}
-        <div class="separator"></div>
-        {% include author-box.html %}
-        {% include recent-post.html %}
-        {% include newsletter.html %}
-        {% include comments.html %}
-      </div>
-    </div> <!-- End Wrapper -->
-  </article>
-  {% include search.html %}
-  {% include footer.html %}
-</div>
+    <aside class="toc" aria-label="目录" hidden></aside>
+  </div>
+
+  <footer class="post-footer">
+    {%- if page.tags.size > 0 %}
+    <p class="post-tags">
+      {%- for t in page.tags %}
+      <a href="{{ '/archive/' | relative_url }}?tag={{ t | uri_escape }}">#{{ t }}</a>
+      {%- endfor %}
+    </p>
+    {%- endif %}
+
+    <nav class="post-nav" aria-label="相邻文章">
+      {%- if page.previous %}
+      <a class="post-nav-prev" href="{{ page.previous.url | relative_url }}"><span>上一篇</span>{{ page.previous.title }}</a>
+      {%- else %}<span></span>{% endif %}
+      {%- if page.next %}
+      <a class="post-nav-next" href="{{ page.next.url | relative_url }}"><span>下一篇</span>{{ page.next.title }}</a>
+      {%- endif %}
+    </nav>
+
+    {%- if page.comments and site.giscus.repo %}
+    <section class="comments">
+      <script src="https://giscus.app/client.js"
+        data-repo="{{ site.giscus.repo }}"
+        data-repo-id="{{ site.giscus.repo_id }}"
+        data-category="{{ site.giscus.category }}"
+        data-category-id="{{ site.giscus.category_id }}"
+        data-mapping="pathname"
+        data-reactions-enabled="1"
+        data-input-position="top"
+        data-theme="preferred_color_scheme"
+        data-lang="zh-CN"
+        data-loading="lazy"
+        crossorigin="anonymous" async></script>
+    </section>
+    {%- endif %}
+  </footer>
+</article>

@@ -1,0 +1,29 @@
+---
+layout: default
+title: 归档
+permalink: /archive/
+---
+<div class="wrap narrow">
+  <header class="page-header">
+    <p class="eyebrow">Archive</p>
+    <h1 class="page-title">归档</h1>
+    <p class="page-desc">所有文章，按时间倒序。<span class="count">共 {{ site.posts.size }} 篇</span></p>
+  </header>
+
+  {%- if site.posts.size > 0 %}
+  <div id="archive-filter" class="filter">
+    <input id="archive-search" class="filter-input" type="search" placeholder="搜索标题、摘要或标签…" autocomplete="off" aria-label="搜索文章">
+    {%- if site.tags.size > 0 %}
+    <div class="tag-cloud" role="group" aria-label="按标签筛选">
+      {%- assign tags = site.tags | sort %}
+      {%- for t in tags %}
+      <button type="button" class="tag-chip" data-tag="{{ t[0] | escape }}">{{ t[0] }}<sup>{{ t[1].size }}</sup></button>
+      {%- endfor %}
+    </div>
+    {%- endif %}
+  </div>
+  {%- endif %}
+
+  {% include post-list.html posts=site.posts show_cat=true %}
+  <p id="archive-none" class="empty" hidden>没有找到匹配的文章。</p>
+</div>

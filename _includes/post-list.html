@@ -1,0 +1,25 @@
+{%- comment -%}
+  按年份分组的文章列表。参数：posts（文章数组），show_cat（是否显示分类）
+{%- endcomment -%}
+{%- assign posts = include.posts -%}
+{%- if posts and posts.size > 0 -%}
+{%- assign groups = posts | group_by_exp: "p", "p.date | date: '%Y'" -%}
+{%- for g in groups %}
+<section class="year-group">
+  <h2 class="year">{{ g.name }}</h2>
+  <ol class="post-list">
+    {%- for post in g.items %}
+    <li class="post-item" data-title="{{ post.title | escape }} {{ post.description | escape }} {{ post.tags | join: ' ' | escape }}" data-tags="{{ post.tags | join: '|' | escape }}">
+      <a class="post-link" href="{{ post.url | relative_url }}">
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%m · %d" }}</time>
+        <span class="post-link-title">{{ post.title }}</span>
+        {%- if include.show_cat %}{% include cat-label.html cat=post.categories.first %}{% endif %}
+      </a>
+    </li>
+    {%- endfor %}
+  </ol>
+</section>
+{%- endfor %}
+{%- else %}
+<p class="empty">这里还没有文章。第一篇正在路上。</p>
+{%- endif %}

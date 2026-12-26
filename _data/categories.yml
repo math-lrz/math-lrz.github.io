@@ -1,0 +1,18 @@
+# 文章分类。文章 front matter 中写 `category: math` 等即可归类。
+- id: philosophy
+  name: 哲学
+  en: Philosophy
+  desc: 追问存在、知识与价值。
+  url: /philosophy/
+
+- id: math
+  name: 数学
+  en: Mathematics
+  desc: 结构、证明与抽象之美。
+  url: /math/
+
+- id: cs
+  name: 计算机
+  en: Computer Science
+  desc: 程序、算法与系统。
+  url: /cs/

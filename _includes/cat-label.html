@@ -1,0 +1,3 @@
+{%- assign cid = include.cat | default: "notes" -%}
+{%- assign cat = site.data.categories | where: "id", cid | first -%}
+<span class="cat" style="--c: var(--{% if cat %}{{ cid }}{% else %}notes{% endif %})">{% if cat %}{{ cat.name }}{% else %}随笔{% endif %}</span>
